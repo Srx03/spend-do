@@ -21,11 +21,11 @@ val keystoreProperties = Properties().apply {
 }
 
 android {
-    namespace = "com.example.spenddo"
+    namespace = "com.spenddo"
     compileSdk = 35
 
     defaultConfig {
-        applicationId = "com.example.spenddo"
+        applicationId = "com.spenddo"
         minSdk = 30
         targetSdk = 35
         versionCode = 1

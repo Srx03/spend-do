@@ -20,6 +20,6 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "SpendDo"
+rootProject.name = "spend-do"
 include(":app")
  

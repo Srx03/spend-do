@@ -22,7 +22,7 @@
 # to its class name, and looks up serializers for route classes at runtime. Keeping the route names
 # stable avoids broken back stacks restored from saved state, and keeps the serializers and object
 # INSTANCE fields that navigation resolves by reflection.
--keep,allowoptimization class com.example.spenddo.navigation.Route { *; }
--keep,allowoptimization class com.example.spenddo.navigation.Route$* { *; }
+-keep,allowoptimization class com.spenddo.navigation.Route { *; }
+-keep,allowoptimization class com.spenddo.navigation.Route$* { *; }
 
 # Enums (values()/valueOf()) and annotations are already kept by proguard-android-optimize.txt.

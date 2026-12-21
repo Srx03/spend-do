@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project
 
-"Spend & Do": a single-module, pure Jetpack Compose Android app (`:app`, package `com.example.spenddo`) built with Kotlin, Material 3, Hilt, Room and type-safe Compose Navigation. The app is local-only: all data is in Room, with no backend or API, and none should be added. It has three bottom-nav screens: **Home** (expense tracker by date plus a 6-month summary), **Todo** (date-scoped todo CRUD) and **Stats** (spending by category, todo productivity per month).
+"Spend & Do": a single-module, pure Jetpack Compose Android app (`:app`, package `com.spenddo`) built with Kotlin, Material 3, Hilt, Room and type-safe Compose Navigation. The app is local-only: all data is in Room, with no backend or API, and none should be added. It has three bottom-nav screens: **Home** (expense tracker by date plus a 6-month summary), **Todo** (date-scoped todo CRUD) and **Stats** (spending by category, todo productivity per month).
 
 ## Code standards — mandatory
 
@@ -26,7 +26,7 @@ The rules that matter most:
 ./gradlew lint                   # Android lint
 ./gradlew test                   # JVM unit tests
 ./gradlew connectedAndroidTest   # instrumented tests (needs a device)
-./gradlew test --tests "com.example.spenddo.ExampleUnitTest"   # single test class
+./gradlew test --tests "com.spenddo.ExampleUnitTest"   # single test class
 ```
 
 Toolchain: JDK 17, compileSdk/targetSdk 35, minSdk 30. Dependency versions live in `gradle/libs.versions.toml`, so reference them through `libs.*` aliases. Annotation processing (Hilt, Room) uses **KSP**, not kapt. `hilt { enableAggregatingTask = false }` is set in `app/build.gradle.kts`.
@@ -37,7 +37,7 @@ Only the template example tests exist. Don't add test suites unless asked.
 
 ## Architecture
 
-Code lives under `app/src/main/java/com/example/spenddo/`:
+Code lives under `app/src/main/java/com/spenddo/`:
 
 - **domain/**: pure Kotlin. Models (`Expense`, `Todo`) use `java.time` types. Repository interfaces. One use case per operation (`usecase/expense`, `usecase/todo`, `usecase/stats`), each with `@Inject constructor` and `operator fun invoke`. Aggregation lives in use cases and returns domain models (`DailyExpenses`, `MonthlyTotal`, `ExpenseStats`, `TodoStats`, where "missed" means a past date that isn't completed).
 - **data/**: Room `AppDatabase` (DB name `spend_do_db`), entities, DAOs, `*RepositoryImpl`, and entity ↔ domain mappers in `data/mapper/`. Entities store dates as `epochDay: Long` (`LocalDate.toEpochDay()`) and todo times as minutes since midnight. DAOs return `Flow`, so reads are reactive.
