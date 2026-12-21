@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Spend &amp; Do</string>
+
+    <!-- Common -->
+    <string name="cancel">Cancel</string>
+    <string name="save">Save</string>
+    <string name="add">Add</string>
+    <string name="edit">Edit</string>
+    <string name="delete">Delete</string>
+    <string name="undo">Undo</string>
+    <string name="loading">Loading</string>
+    <string name="error_required">Required</string>
+
+    <!-- Bottom navigation -->
+    <string name="nav_spend">Spend</string>
+    <string name="nav_todo">To-Do</string>
+    <string name="nav_stats">Stats</string>
+
+    <!-- Home (expenses) -->
+    <string name="add_expense">Add Expense</string>
+    <string name="expenses_header">Expenses</string>
+    <plurals name="expense_entry_count">
+        <item quantity="one">%d entry</item>
+        <item quantity="other">%d entries</item>
+    </plurals>
+    <string name="day_total">Total for day</string>
+    <string name="empty_expenses_emoji" translatable="false">💸</string>
+    <string name="empty_expenses_title">No expenses yet</string>
+    <string name="empty_expenses_subtitle">Tap + to track your spending</string>
+    <string name="monthly_overview">Monthly Overview</string>
+    <string name="expense_category_label">Category</string>
+    <string name="category_placeholder">Search or add (e.g. Food, Rent)</string>
+    <string name="add_new_category">Add \"%1$s\"</string>
+    <string name="delete_category">Delete category %1$s</string>
+    <string name="delete_category_title">Delete \"%1$s\"?</string>
+    <plurals name="delete_category_message">
+        <item quantity="one">%d expense uses this category. Deleting it will also permanently delete that expense.</item>
+        <item quantity="other">%d expenses use this category. Deleting it will also permanently delete those expenses.</item>
+    </plurals>
+    <string name="expense_amount_label">Amount</string>
+    <string name="expense_note_label">Note (optional)</string>
+    <string name="error_invalid_amount">Enter a valid amount</string>
+    <string name="expense_deleted">Expense deleted</string>
+
+    <!-- Todo -->
+    <string name="todo_title">To-Do</string>
+    <string name="add_todo">Add Task</string>
+    <string name="empty_todos_emoji" translatable="false">✅</string>
+    <string name="empty_todos_title">All clear!</string>
+    <string name="empty_todos_subtitle">Add a task for this day</string>
+    <string name="new_task">New Task</string>
+    <string name="edit_task">Edit Task</string>
+    <string name="task_title_label">Task title</string>
+    <string name="error_title_empty">Title cannot be empty</string>
+    <string name="add_time_optional">Add time (optional)</string>
+    <string name="remove_time">Remove time</string>
+    <string name="picker_hour_label">HH</string>
+    <string name="picker_minute_label">MM</string>
+    <string name="time_separator" translatable="false">:</string>
+    <string name="increase_hour">Increase hour</string>
+    <string name="decrease_hour">Decrease hour</string>
+    <string name="increase_minute">Increase minute</string>
+    <string name="decrease_minute">Decrease minute</string>
+    <string name="todo_deleted">Task deleted</string>
+
+    <!-- Stats -->
+    <string name="stats_title">Statistics</string>
+    <string name="total_spending">Total Spending</string>
+    <string name="spending_by_category">Spending by Category</string>
+    <string name="no_data_for_month">No data for this month</string>
+    <string name="task_productivity">Task Productivity</string>
+    <string name="todo_total_label">total</string>
+    <string name="status_done">Done</string>
+    <string name="status_missed">Missed</string>
+    <string name="status_pending">Pending</string>
+    <string name="legend_count">%1$s: %2$d</string>
+    <plurals name="productivity_chart_description">
+        <item quantity="one">%1$d task: %2$d done, %3$d missed, %4$d pending</item>
+        <item quantity="other">%1$d tasks: %2$d done, %3$d missed, %4$d pending</item>
+    </plurals>
+</resources>

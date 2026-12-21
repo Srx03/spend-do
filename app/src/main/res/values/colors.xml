@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- App colors live in ui/theme/Color.kt (Compose). These are only for the XML window theme. -->
+<resources>
+    <!-- Matches Graphite7 (colorScheme.background) so app launch has no white flash. -->
+    <color name="window_background">#FF121212</color>
+</resources>
