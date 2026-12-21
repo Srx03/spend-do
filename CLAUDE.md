@@ -19,15 +19,18 @@ The rules that matter most:
 ## Commands
 
 ```bash
-./gradlew assembleDebug          # build debug APK
-./gradlew installDebug           # install on connected device/emulator
-./gradlew assembleRelease        # R8 minify + resource shrinking; signed only if keystore.properties exists
-./gradlew bundleRelease          # AAB for Play Store
+./gradlew assembleOriginalDebug  # build debug APK of the main app
+./gradlew installOriginalDebug   # install on connected device/emulator
+./gradlew assembleSecondRelease  # "Second Spend & Do" experiment app (com.spenddo.second)
+./gradlew assembleRelease        # both flavors; R8 minify + resource shrinking; signed only if keystore.properties exists
+./gradlew bundleOriginalRelease  # AAB for Play Store
 ./gradlew lint                   # Android lint
 ./gradlew test                   # JVM unit tests
 ./gradlew connectedAndroidTest   # instrumented tests (needs a device)
 ./gradlew test --tests "com.spenddo.ExampleUnitTest"   # single test class
 ```
+
+**Flavors:** the `app` dimension has `original` (`com.spenddo`, "Spend & Do") and `second` (`com.spenddo.second`, "Second Spend & Do", label in `app/src/second/res/values/strings.xml`). They install side by side with separate data. Experiments are done on a git branch and installed as the `second` flavor.
 
 Toolchain: JDK 17, compileSdk/targetSdk 35, minSdk 30. Dependency versions live in `gradle/libs.versions.toml`, so reference them through `libs.*` aliases. Annotation processing (Hilt, Room) uses **KSP**, not kapt. `hilt { enableAggregatingTask = false }` is set in `app/build.gradle.kts`.
 

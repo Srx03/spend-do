@@ -34,6 +34,20 @@ android {
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
+    // Two apps from one codebase. They install side by side, each with its own data.
+    // "original" is the everyday app; "second" (Second Spend & Do) is for experiments.
+    // Its label is overridden in src/second/res/values/strings.xml.
+    flavorDimensions += "app"
+    productFlavors {
+        create("original") {
+            dimension = "app"
+        }
+        create("second") {
+            dimension = "app"
+            applicationIdSuffix = ".second"
+        }
+    }
+
     signingConfigs {
         if (keystorePropertiesFile.exists()) {
             create("release") {
